@@ -1,0 +1,1 @@
+1023 nonempty 3-graphs on five vertices: exact excess fourth moment recovered.

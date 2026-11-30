@@ -1,0 +1,5 @@
+name = "irreducible_gaussian_sums_at_all_interior_dimensions"
+version = "1.0.0"
+defaultTargets = ["Supporting"]
+[[lean_lib]]
+name = "Supporting"

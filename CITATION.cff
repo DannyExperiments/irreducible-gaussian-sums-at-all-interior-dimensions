@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "Use this metadata to cite the release."
+title: "Irreducible Gaussian limits on sparse uniform hypergraphs"
+type: software
+authors:
+  - name: DannyExperiments
+repository-code: "https://github.com/DannyExperiments/irreducible-gaussian-sums-at-all-interior-dimensions"
+preferred-citation:
+  type: article
+  title: "Irreducible Gaussian limits on sparse uniform hypergraphs"
+  authors:
+    - name: DannyExperiments

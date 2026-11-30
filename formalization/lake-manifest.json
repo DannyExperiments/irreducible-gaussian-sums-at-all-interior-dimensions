@@ -1,0 +1,6 @@
+{"version": "1.2.0",
+ "packagesDir": ".lake/packages",
+ "packages": [],
+ "name": "irreducible_gaussian_sums_at_all_interior_dimensions",
+ "lakeDir": ".lake",
+ "fixedToolchain": false}

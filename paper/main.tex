@@ -1,0 +1,90 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\urlstyle{same}
+\DeclareFontShape{OT1}{cmr}{bx}{n}{<5><6><7><8><9><10><10.95><12><14.4><17.28><20.74><24.88> cmbx10}{}
+\DeclareFontShape{OML}{cmm}{m}{it}{<5><6><7><8> cmmi8 <9> cmmi9 <10><10.95><12><14.4><17.28><20.74><24.88> cmmi10}{}
+\DeclareFontShape{OMS}{cmsy}{m}{n}{<5><6><7><8> cmsy8 <9> cmsy9 <10><10.95><12><14.4><17.28><20.74><24.88> cmsy10}{}
+\newtheorem{theorem}{Theorem}
+\raggedbottom
+\title{Irreducible Gaussian limits on sparse uniform hypergraphs}
+\date{30 November 2026}
+\begin{document}
+\begin{abstract}Can symmetric homogeneous sums with every weight equal to one have an irreducible Gaussian limit at every interior combinatorial dimension? A fourth-moment count on a random hypergraph gives deterministic supports for every order and dimension in the question.\end{abstract}
+\maketitle
+\section{Random support, deterministic conclusion}
+Fix $d\ge3$ and $1<\alpha<d$. On $[n]$ retain each unordered $d$-set
+independently with probability $p=n^{\alpha-d}$. Write $M$ for the
+number retained and $E$ for their $d!$ orderings. With independent
+standard Gaussians $X_i$ put
+\[
+ Z=M^{-1/2}\sum_{e\text{ retained}}\prod_{i\in e} X_i .
+\]
+In the source's ordered-set notation this is
+$(d!\,|E|)^{-1/2}\sum_{(i_1,\ldots,i_d)\in E}X_{i_1}\cdots X_{i_d}$,
+since $|E|=d!M$. Distinct monomials are orthogonal, so conditionally on nonempty
+support this is centered with variance one. We construct deterministic
+supports answering (Q2) of \cite{source}; their combinatorial dimension
+is $\alpha$, their coefficients are one, and their CLT is irreducible.
+The source already proposes Bernoulli supports and establishes certain
+special dimensions $\alpha=d/b$ for integers $2\le b\le d-1$.
+See its Theorem 2.11(a) for irreducibility and its Section 2.4.3
+for the Bernoulli construction. The estimate below treats all interior dimensions.
+\section{Bounding induced edge counts}
+With high probability $M\ge c_dn^\alpha$ by binomial concentration.
+For a vertex set of size $s$ the expected edge count is bounded by
+$s^\alpha(s/n)^{d-\alpha}$. Choose
+$K\ge\max(e^2,4,4/(d-\alpha))$. The binomial upper tail at
+$\lceil Ks^\alpha\rceil$, multiplied by $\binom ns$, is at most
+$\exp[-3s(1+\log(n/s))]$. Indeed the factorial-moment bound
+$(e\mu/t)^t$ at $t\ge Ks^\alpha$ contributes an exponent at most
+$-Ks^\alpha[1+(d-\alpha)\log(n/s)]$. The sum tends to zero by
+dominated convergence. Any product box is contained in the $d$th power
+of the union of its sides, giving the defining upper bound by a constant
+times the largest side to the power $\alpha$.
+For $s\ge n^{1-\beta}$, $\beta=(\alpha-1)/(2d)$, the mean is bounded
+below by $c_ds^dp$. A lower-tail bound and a union bound over at most
+$2^n$ sets show that all these induced counts are at least half their
+means, since $\alpha-d\beta>1$. It follows that any disjoint blocks each
+containing $o(M)$ edges uniformly have largest size $o(n)$: otherwise
+a linear-sized block has order $n^\alpha$ edges. For blocks $B_j$ as
+above their total edge count is at most
+\[
+ K\sum_j |B_j|^\alpha
+ \le K n(\max_j|B_j|)^{\alpha-1}=o(M).
+\]
+This rules out reducibility by variance-capturing disjoint blocks.
+\section{The fourth moment}
+Let $A$ count intersecting unordered pairs of distinct retained edges and
+$B$ count ordered quadruples of distinct retained edges with every
+vertex multiplicity even. In the fourth-power expansion, patterns
+of multiplicities $3+1$ and $2+1+1$ are zero by parity. Two doubled
+edges have expectation $3^{|e\cap f|}$ and six orders. One quadrupled
+edge has expectation $3^d$. A contributing all-distinct tuple has
+expectation at most $3^d$. Hence
+\[
+ 0\le M^2(\mathbb E_X Z^4-3)
+ \le (3^d-3)M+6(3^d-1)A+3^d B .
+\]
+A candidate pair uses at most $2d-1$ vertices, and a candidate even
+quadruple at most $2d$. Distinct supports have independent retention.
+Thus $\mathbb E A=O_d(n^{2d-1}p^2)$ and $\mathbb E B=O_d(n^{2d}p^4)$.
+Dividing by $c_d^2n^{2\alpha}$ on the good size event yields the
+vanishing rate $O_d(n^{-\alpha}+n^{-1}+n^{-2(d-\alpha)})$ in the
+Markov bound for the excess fourth moment. For each sufficiently large
+$n$ select a support satisfying the dimension, block and fourth-moment
+bounds (for example an excess at most the square root of that rate up
+to a fixed constant). The normalized sum lies in fixed Gaussian chaos
+of order $d$, and the Nualart--Peccati theorem \cite{chaos} now gives
+the standard Gaussian limit. Finitely many initial terms do not affect
+the conclusion. The endpoint supplement treats a different range.
+
+\section*{Verification and disclosure}
+The proof and prior-work comparison were reviewed internally with AI assistance.
+The accompanying Lean file verifies the vertex bound for an even four-edge pattern. The finite checks are diagnostics.
+The paper has not undergone external peer review.
+\bibliographystyle{amsplain}
+\bibliography{references}
+\end{document}
